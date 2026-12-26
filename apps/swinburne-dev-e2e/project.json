@@ -3,25 +3,7 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "apps/swinburne-dev-e2e/src",
   "projectType": "application",
-  "targets": {
-    "e2e": {
-      "executor": "@nx/cypress:cypress",
-      "options": {
-        "cypressConfig": "apps/swinburne-dev-e2e/cypress.config.ts",
-        "devServerTarget": "swinburne-dev:serve:development",
-        "testingType": "e2e"
-      },
-      "configurations": {
-        "production": {
-          "devServerTarget": "swinburne-dev:serve:production"
-        }
-      }
-    },
-    "lint": {
-      "executor": "@nx/eslint:lint",
-      "outputs": ["{options.outputFile}"]
-    }
-  },
   "tags": [],
-  "implicitDependencies": ["swinburne-dev"]
+  "implicitDependencies": ["swinburne-dev"],
+  "targets": {}
 }

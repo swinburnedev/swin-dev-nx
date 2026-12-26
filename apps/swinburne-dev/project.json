@@ -6,54 +6,49 @@
   "tags": [],
   "targets": {
     "build": {
-      "executor": "@nx/next:build",
-      "outputs": ["{options.outputPath}"],
-      "defaultConfiguration": "production",
+      "executor": "nx:run-commands",
+      "outputs": [
+        "{workspaceRoot}/dist/apps/swinburne-dev",
+        "!{workspaceRoot}/dist/apps/swinburne-dev/.next/cache"
+      ],
       "options": {
-        "outputPath": "dist/apps/swinburne-dev"
+        "cwd": "apps/swinburne-dev",
+        "parallel": false,
+        "forwardAllArgs": false,
+        "commands": [
+          "next build",
+          "node -e \"fs.cpSync('public','../../dist/apps/swinburne-dev/public',{recursive:true})\""
+        ]
       },
+      "defaultConfiguration": "production",
       "configurations": {
-        "development": {
-          "outputPath": "apps/swinburne-dev"
-        },
-        "production": {}
+        "production": {},
+        "development": {}
       }
     },
     "serve": {
-      "executor": "@nx/next:server",
-      "defaultConfiguration": "development",
       "options": {
-        "buildTarget": "swinburne-dev:build",
-        "dev": true,
-        "proxyConfig": "apps/swinburne-dev/proxy.conf.json"
+        "port": 4200
       },
       "configurations": {
-        "development": {
-          "buildTarget": "swinburne-dev:build:development",
-          "dev": true
-        },
-        "production": {
-          "buildTarget": "swinburne-dev:build:production",
-          "dev": false
-        }
-      }
-    },
-    "export": {
-      "executor": "@nx/next:export",
-      "options": {
-        "buildTarget": "swinburne-dev:build:production"
+        "development": {}
       }
     },
     "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/apps/swinburne-dev"],
-      "options": {
-        "jestConfig": "apps/swinburne-dev/jest.config.ts"
-      }
-    },
-    "lint": {
-      "executor": "@nx/eslint:lint",
-      "outputs": ["{options.outputFile}"]
+      "inputs": [
+        "default",
+        "^default",
+        "{workspaceRoot}/jest.preset.js",
+        {
+          "externalDependencies": [
+            "jest",
+            "@nx/jest",
+            "ts-jest",
+            "@nx/react",
+            "babel-jest"
+          ]
+        }
+      ]
     }
   }
 }

@@ -37,7 +37,7 @@ export function Project({ frontMatter, html }: IProjectProps) {
 }
 
 const PROJECTS_PATH = join(
-    process.cwd(),
+    /* turbopackIgnore: true */ process.cwd(),
     process.env.PROJECTS_MD_PATH || '_projects'
 );
 
@@ -58,7 +58,7 @@ export const getStaticProps: GetStaticProps = async ({
 };
 
 export const getStaticPaths: GetStaticPaths = async () => {
-    const paths = readdirSync(PROJECTS_PATH)
+    const paths = readdirSync(/* turbopackIgnore: true */ PROJECTS_PATH)
         .map(path => path.replace(/\.mdx?$/, ''))
         .map(slug => ({ params: { slug } }));
 

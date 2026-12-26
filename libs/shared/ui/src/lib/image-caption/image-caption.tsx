@@ -3,7 +3,7 @@ export interface ImageCaptionProps {
     caption?: string
     loading?: "eager" | "lazy" | undefined
     maxWidth?: string
-    priority?: string
+    priority?: "high" | "low" | "auto"
     url: string
 }
 
@@ -21,8 +21,7 @@ export function ImageCaption({
                 className={`max-w-${maxWidth} h-auto rounded-lg`}
                 src={url}
                 alt={alt || ""}
-                /* @ts-ignore */
-                fetchpriority={priority}
+                fetchPriority={priority}
                 loading={loading}
             />
             {caption && (

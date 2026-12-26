@@ -3,28 +3,7 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "apps/test-app-e2e/src",
   "projectType": "application",
-  "targets": {
-    "e2e": {
-      "executor": "@nx/cypress:cypress",
-      "options": {
-        "cypressConfig": "apps/test-app-e2e/cypress.config.ts",
-        "devServerTarget": "test-app:serve:development",
-        "testingType": "e2e"
-      },
-      "configurations": {
-        "production": {
-          "devServerTarget": "test-app:serve:production"
-        },
-        "ci": {
-          "devServerTarget": "test-app:serve-static"
-        }
-      }
-    },
-    "lint": {
-      "executor": "@nx/eslint:lint",
-      "outputs": ["{options.outputFile}"]
-    }
-  },
   "tags": [],
-  "implicitDependencies": ["test-app"]
+  "implicitDependencies": ["test-app"],
+  "targets": {}
 }

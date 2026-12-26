@@ -1,6 +1,5 @@
 /** @type {import('tailwindcss').Config} */
 
-const { createGlobPatternsForDependencies } = require('@nx/react/tailwind');
 const { join } = require('path');
 
 module.exports = {
@@ -9,7 +8,7 @@ module.exports = {
       __dirname,
       '{src,pages,components,app}/**/*!(*.stories|*.spec).{ts,tsx,html}'
     ),
-    ...createGlobPatternsForDependencies(__dirname),
+    join(__dirname, '../../libs/**/src/**/!(*.stories|*.spec).{ts,tsx,html}'),
   ],
   theme: {
     extend: {},

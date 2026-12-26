@@ -1,4 +1,4 @@
-import type { Meta } from '@storybook/react';
+import type { Meta } from '@storybook/nextjs';
 import { BackButton } from './back-button';
 
 const Story: Meta<typeof BackButton> = {

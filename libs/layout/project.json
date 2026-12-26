@@ -6,12 +6,14 @@
   "tags": ["scope:shared", "type:ui"],
   "targets": {
     "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/libs/layout"],
-      "options": {
-        "jestConfig": "libs/layout/jest.config.ts",
-        "passWithNoTests": true
-      }
+      "inputs": [
+        "default",
+        "^default",
+        "{workspaceRoot}/jest.preset.js",
+        {
+          "externalDependencies": ["jest", "@nx/jest", "ts-jest", "babel-jest"]
+        }
+      ]
     }
   }
 }

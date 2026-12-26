@@ -46,7 +46,7 @@ export function Projects({ projects, title }: IProjectsProps) {
 
 export const getStaticProps: GetStaticProps = async () => {
   const PROJECTS_PATH = join(
-    process.cwd(),
+    /* turbopackIgnore: true */ process.cwd(),
     process.env.PROJECTS_MD_PATH || '_projects'
   );
   const { data } = await client.query({

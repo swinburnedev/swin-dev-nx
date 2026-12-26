@@ -1,19 +1,10 @@
-import { ComponentStory, ComponentMeta } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/nextjs';
 import { Navbar } from './navbar';
 
-export default {
+const meta: Meta<typeof Navbar> = {
   component: Navbar,
   title: 'Navbar',
-} as ComponentMeta<typeof Navbar>;
-
-const Template: ComponentStory<typeof Navbar> = (args) => {
-  return (
-    <Navbar {...args} />
-  )
 };
+export default meta;
 
-export const Primary = Template.bind({});
-Primary.args = {
-  title: 'Im a card',
-  url: 'https://google.com'
-};
+export const Primary: StoryObj<typeof Navbar> = {};
