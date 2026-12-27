@@ -1,5 +1,5 @@
 /* eslint-disable */
-export default {
+module.exports = {
   displayName: 'shared-mdx-elements',
   preset: '../../../jest.preset.js',
   transform: {

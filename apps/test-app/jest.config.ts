@@ -1,5 +1,5 @@
 /* eslint-disable */
-export default {
+module.exports = {
   displayName: 'test-app',
   preset: '../../jest.preset.js',
   transform: {

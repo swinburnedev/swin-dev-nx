@@ -6,6 +6,7 @@
     "types": ["jest", "node"],
     "jsx": "react"
   },
+  "exclude": ["node_modules"],
   "include": [
     "jest.config.ts",
     "**/*.test.ts",

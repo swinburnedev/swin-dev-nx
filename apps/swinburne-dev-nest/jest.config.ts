@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   displayName: 'swinburne-dev-nest',
   preset: '../../jest.preset.js',
   testEnvironment: 'node',

@@ -1,5 +1,5 @@
 /* eslint-disable */
-export default {
+module.exports = {
   displayName: 'gtag',
   preset: '../../jest.preset.js',
   globals: {},

@@ -61,3 +61,14 @@ Thumbs.db
 
 .astro
 nx-cloud.env
+
+.nx/migrate-runs
+.claude/worktrees
+.claude/settings.local.json
+.nx/polygraph
+.nx/self-healing
+*storybook.log
+storybook.lock
+
+# Next.js rewrites this on every dev and build run
+next-env.d.ts

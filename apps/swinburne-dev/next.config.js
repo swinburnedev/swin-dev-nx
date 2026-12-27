@@ -1,21 +1,38 @@
 //@ts-check
 
-// eslint-disable-next-line @typescript-eslint/no-var-requires
-const { withNx } = require('@nx/next/plugins/with-nx');
+const { join } = require('path');
 
 /**
- * @type {import('@nx/next/plugins/with-nx').WithNxOptions}
+ * @type {import('next').NextConfig}
  **/
 const nextConfig = {
-    i18n: {
-        locales: ["en"],
-        defaultLocale: "en",
-    },
-    nx: {
-        // Set this to true if you would like to to use SVGR
-        // See: https://github.com/gregberge/svgr
-        svgr: false,
-    },
-}
+  // Vercel and the AWS workflow read the build from here. `next dev` keeps its
+  // own output next to the app.
+  distDir:
+    process.env.NODE_ENV === 'production'
+      ? '../../dist/apps/swinburne-dev/.next'
+      : '.next',
+  // The app imports TypeScript source from libs/, so trace and resolve from the
+  // workspace root.
+  outputFileTracingRoot: join(__dirname, '../../'),
+  // Don't let `next dev` write an AGENTS.md into the app.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
+  i18n: {
+    locales: ['en'],
+    defaultLocale: 'en',
+  },
+  // Same behaviour as proxy.conf.json, which only ever applied to `nx serve`.
+  async rewrites() {
+    return process.env.NODE_ENV === 'production'
+      ? []
+      : [
+          {
+            source: '/nestapi/:path*',
+            destination: 'http://localhost:3000/nestapi/:path*',
+          },
+        ];
+  },
+};
 
-module.exports = withNx(nextConfig);
+module.exports = nextConfig;

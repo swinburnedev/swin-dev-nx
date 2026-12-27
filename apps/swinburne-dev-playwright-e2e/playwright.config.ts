@@ -14,6 +14,12 @@ import { baseConfig } from '../../playwright.config.base';
 const config: PlaywrightTestConfig = {
   ...baseConfig,
   testDir: './src/e2e',
+  webServer: {
+    command: 'npx nx run swinburne-dev:serve:development',
+    cwd: '../..',
+    url: baseConfig.use?.baseURL,
+    reuseExistingServer: !process.env.CI,
+  },
   reporter: [
     [
       'html',
