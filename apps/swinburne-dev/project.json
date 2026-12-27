@@ -7,6 +7,10 @@
   "targets": {
     "build": {
       "executor": "nx:run-commands",
+      "metadata": {
+        "description": "Not cached: pages are built from Contentful content, which Nx can't see change, and restoring .next from the cache drops its symlinks."
+      },
+      "cache": false,
       "outputs": [
         "{workspaceRoot}/dist/apps/swinburne-dev",
         "!{workspaceRoot}/dist/apps/swinburne-dev/.next/cache"
